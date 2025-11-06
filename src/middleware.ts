@@ -50,11 +50,12 @@ export async function middleware(request: NextRequest) {
 
   let isAuth = false
   let userData: UserData | null = null
-
+  const baseURL = process.env.NEXT_PUBLIC_BASE_URL_API ?? "http://localhost:4000"
   // 🔹 Valida token com backend
+  console.log(baseURL)
   if (token) {
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL_API}/auths/autenticate`, {
+      const response = await fetch(`${baseURL}/auths/autenticate`, {
         method: 'GET',
         headers: {
           Authorization: `Bearer ${token}`,

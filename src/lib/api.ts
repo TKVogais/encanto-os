@@ -1,9 +1,11 @@
 // src/lib/api.ts
 import axios, { AxiosInstance, AxiosRequestHeaders, AxiosError, AxiosResponse } from "axios";
 
+
+const baseURL = process.env.NEXT_PUBLIC_BASE_URL_API ?? "http://localhost:4000"
 // Cria a instância do Axios
 const api: AxiosInstance = axios.create({
-  baseURL: process.env.NEXT_PUBLIC_BASE_URL_API,
+  baseURL,
   withCredentials: true, // envia cookies automaticamente
   headers: {
     "Content-Type": "application/json",
@@ -36,7 +38,9 @@ api.interceptors.response.use(
   (error: AxiosError) => {
     if (error.response?.status === 401) {
       console.warn("Não autorizado - token inválido ou expirado");
-      // redirecionamento para login pode ser feito aqui
+      if (typeof window !== "undefined") {
+        window.location.href = "/signin";
+      }
     }
     return Promise.reject(error);
   }
